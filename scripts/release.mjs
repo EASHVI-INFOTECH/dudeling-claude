@@ -1,6 +1,7 @@
 /**
  * The check that says it's ready on this computer (an Apple-silicon Mac, or 64-bit Windows for the Windows
- * bundle). Everything runs here; nothing is pushed or published. CI packs both bundles and publishes tags.
+ * bundle). Everything runs here; nothing is pushed or published. CI packs the Windows bundle and publishes tags;
+ * scripts/release-mac.sh runs this check on a clean copy of a tag and adds the Mac bundle to its release.
  *   npm run release:check
  *
  * Behaviour and timing run apart: timings taken while the computer is busy with other work mean nothing, so
