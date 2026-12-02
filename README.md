@@ -100,9 +100,11 @@ before testing the packed extension, or Claude runs both.
 For the board alone: `npm run dev:view`, then open http://127.0.0.1:5173/host.html. The page talks to its own
 copy of the plugin over stdio, with scratch storage. There is no web server in the product.
 
-Release tags are `mcp-v<version>`, never `v*` (that builds the desktop app), and are never marked "latest"
-(that's what the desktop updater reads). Pushing an `mcp-v<version>` tag makes CI pack both bundles and publish
-them as a pre-release with `RELEASE_NOTES.md`.
+Release tags are `mcp-v<version>`, never `v*` (that builds the desktop app). Pushing an `mcp-v<version>` tag makes
+CI pack the Windows bundle and publish it as a pre-release with `RELEASE_NOTES.md`; then
+`scripts/release-mac.sh mcp-v<version>` packs and checks the Mac bundle on an Apple-silicon Mac and adds it. Once
+it has been tried in Claude Desktop, mark it latest: `gh release edit mcp-v<version> --prerelease=false --latest`.
+(The desktop app's updater reads its own repo, not this one, so "latest" here is safe.)
 
 ```
 server/  app.ts tools · listen.ts + inbox.ts conversation · boards.ts + store.ts storage

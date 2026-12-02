@@ -1,6 +1,6 @@
 # Builds, tests and packs the Windows bundle, and runs the tests on Linux. A tag mcp-v<version> also publishes
-# the Windows bundle as a pre-release (never "latest": that's what the desktop app's updater reads). The Mac
-# bundle is built on a real Mac and added to the same release: scripts/release-mac.sh.
+# the Windows bundle as a pre-release; it's marked latest by hand once tried in Claude Desktop. The Mac bundle is
+# built on a real Mac and added to the same release: scripts/release-mac.sh.
 name: CI
 
 on:
