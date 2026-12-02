@@ -333,6 +333,31 @@ test("C3: when Claude isn't listening, the words go to the chat box once", { ski
   }
 });
 
+test("no topic yet: Claude asks on the board, and the spoken answer reaches it with no Enter", { skip, timeout: 120_000 }, async () => {
+  // As on Dec 2: the chat named no topic, so Claude opened a blank board. Asking in the chat ended its turn and
+  // the learner's spoken answer went to the chat box. Asking on the board keeps the learner hands-free.
+  const answer = await call("speak", { text: "How does a fridge work?" });
+  const id = (await call("open_board", { title: "Dudeling board" })).structuredContent.board_id as string;
+  const v = await show(id);
+  try {
+    const asking = call("reply_and_listen", { board_id: id, say: "What would you like to learn?" });
+    await v.board.locator(".dud__caption").click(); // the learner's first click turns sound on
+    await says(v, "What would you like to learn?", 15_000);
+    await v.board.locator(".dud__talk").click();
+    await until("listening", async () => (await v.board.locator(".dud__talk").innerText()).includes("Listening"));
+    await v.board.evaluate((wav) => (window as any).__speakIntoMic(wav), answer.structuredContent.wav);
+    const heard = textOf(await asking);
+    assert.match(heard.toLowerCase(), /fridge/, heard);
+    assert.deepEqual(await v.messages(), [], "nothing went to the chat box");
+    // Claude then teaches on the same board, still with nothing in the chat box.
+    const { spoken } = await teach(id);
+    await says(v, spoken[0], 30_000);
+    assert.deepEqual(await v.messages(), [], "still nothing in the chat box");
+  } finally {
+    await v.close();
+  }
+});
+
 test("B4: reloaded mid-part, it resumes the lines not heard yet; once finished, none", { skip, timeout: 120_000 }, async () => {
   const id = await open();
   const { spoken } = await teach(id);

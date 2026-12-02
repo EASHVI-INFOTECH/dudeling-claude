@@ -17,7 +17,8 @@ Round 1 first (20 minutes), then stop and report. Round 2 only once round 1 pass
 4. In Settings → Extensions → Advanced settings, check **Use built-in Node.js for MCP** is on.
 5. Quit and reopen Claude. Put headphones on. Use a new ordinary chat (not Cowork).
 
-Lessons from before this version don't carry over: their boards say they've expired.
+Lessons from earlier versions carry over: if you have a chat with a board from rc.5, rc.6 or rc.7, reopen it once
+and check the drawing comes back (and new lines still play).
 
 ## On Windows
 
@@ -48,6 +49,7 @@ Same rounds, with these changes:
 | 9 | Keep going until Claude ends its turn | Note how many exchanges that took. "Continue in the chat" appears within 45 seconds and works |
 | 10 | Watch for permission prompts throughout | None after the first Always allow for each tool |
 | 11 | Turn Talk off | The orange microphone dot in the menu bar goes away |
+| 11b | In a NEW chat, say only "Let's use Dudeling" (no topic). Click Talk and answer out loud | Dudeling asks out loud what you'd like to learn; your answer starts the lesson. Nothing lands in the chat box, no Enter |
 
 For anything that fails, note the row, roughly the time, what the board's status label said, and take a screenshot.
 

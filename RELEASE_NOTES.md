@@ -1,7 +1,8 @@
-# Dudeling 1.0.0-rc.7
+# Dudeling 1.0.0-rc.8
 
-Dudeling teaches in English on a shared whiteboard in Claude Desktop. This release improves interruptions, drawing recovery, and lesson storage.
+Dudeling teaches in English on a shared whiteboard in Claude Desktop. This release keeps a lesson hands-free from the first word, and improves interruptions, drawing recovery, and lesson storage.
 
+- Starting without a topic ("Let's use Dudeling") is now hands-free: Dudeling asks out loud what you'd like to learn, and your spoken answer goes straight to Claude. Before, Claude asked in the chat, and your answer on the board landed in the chat box.
 - Short spoken questions can interrupt narration. If transcription fails, the board stays paused so you can repeat the question or type it.
 - Claude can request a current picture of the board, including the positions of the shapes already on the canvas.
 - New learner drawings remain editable when you reopen a board. Erasing a mark updates the saved drawing.

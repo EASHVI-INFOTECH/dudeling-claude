@@ -166,6 +166,19 @@ test("one board per conversation: clear_board starts a new topic on the same boa
   assert.match(tools.find((t) => t.name === "open_board")!.description!, /ONCE per conversation/);
 });
 
+test("no topic yet: Claude is told to ask on the board, never in the chat (the learner's answer can't reach a finished turn)", async () => {
+  const { tools } = await client.listTools();
+  const description = tools.find((t) => t.name === "open_board")!.description!;
+  assert.match(description, /No topic yet[\s\S]*reply_and_listen[\s\S]*What would you like to learn\?/);
+  assert.match(description, /Never ask in the chat/);
+  const opened = await client.callTool({ name: "open_board", arguments: { title: "Dudeling board" } });
+  const board_id = (opened.structuredContent as { board_id: string }).board_id;
+  const text = (opened.content as { text: string }[])[0].text;
+  assert.match(text, new RegExp(`don't ask in the chat: call reply_and_listen \\(board_id "${board_id}"\\) with say:"What would you like to learn\\?"`));
+  const guide = ((await client.callTool({ name: "dudeling_guide", arguments: {} })).content as { text: string }[])[0].text;
+  assert.match(guide, /No topic yet\? Ask on the board, not in the chat/);
+});
+
 test("teach_part: one call per narrated part; pause and resume for interruptions", async () => {
   const opened = await client.callTool({ name: "open_board", arguments: { title: "Fridges" } });
   const board_id = (opened.structuredContent as { board_id: string }).board_id;
@@ -274,7 +287,7 @@ test("the board's address changes with every version (Claude Desktop keeps a pag
   const { VERSION } = await import("../server/version.ts");
   assert.equal(BOARD_URI, `ui://dudeling/board-${VERSION}.html`);
   const current = await client.readResource({ uri: BOARD_URI });
-  for (const suffix of ["board.html", "board-1.0.0-rc.5.html", "board-1.0.0-rc.6.html"]) {
+  for (const suffix of ["board.html", "board-1.0.0-rc.5.html", "board-1.0.0-rc.6.html", "board-1.0.0-rc.7.html"]) {
     const legacy = await client.readResource({ uri: "ui://dudeling/" + suffix });
     assert.equal((legacy.contents[0] as { text: string }).text, (current.contents[0] as { text: string }).text);
   }

@@ -10,7 +10,8 @@ export const SAFE = "x 30..1170, y 30..650";
 
 const BOXES = `A new subtopic of the same lesson goes in a NEW box on the same board: pass "section" {title, about?} to teach_part. The board places it next to the others, frames and links it, and shows the map; the box has its own coordinates (same safe area). Never clear the board for a subtopic.`;
 
-export const OPEN_BOARD_DESCRIPTION = `Open Dudeling's whiteboard, ONCE per conversation, when the user wants something explained, taught, visualised or quizzed ("explain…", "how does … work", "teach me…", "quiz me…"). Call dudeling_guide first (once per conversation). Then the lesson is a loop: teach_part (the board draws and narrates one part), then reply_and_listen (what the learner said), and again. If a board is already open in this conversation, don't open another: keep teaching on it, and use clear_board only for a completely different subject.`;
+export const OPEN_BOARD_DESCRIPTION = `Open Dudeling's whiteboard, ONCE per conversation, when the user wants something explained, taught, visualised or quizzed ("explain…", "how does … work", "teach me…", "quiz me…"). Call dudeling_guide first (once per conversation). Then the lesson is a loop: teach_part (the board draws and narrates one part), then reply_and_listen (what the learner said), and again. If a board is already open in this conversation, don't open another: keep teaching on it, and use clear_board only for a completely different subject.
+No topic yet (e.g. "let's use Dudeling")? Open it anyway and ask ON THE BOARD: reply_and_listen {say:"What would you like to learn?"}. Never ask in the chat: the learner answers at the board, and once your turn ends nothing hears them.`;
 
 export const TEACH_PART_DESCRIPTION = `Teach ONE part of the lesson on the open board: it draws step by step and narrates in exact sync, then asks the check question aloud. Returns at once. While it plays, prepare the next part with when:"after_right" (and optionally a short fix with when:"after_wrong"); then reply_and_listen to hear the learner. Never send a second "now" part before hearing them. Don't write the part's content in the chat.
 Each step: "say" = one or two SHORT spoken sentences (under ~25 words) with [1], [2] … right before the words for each action; "actions" = 0-4 drawings of exactly that. Safe area ${SAFE}; nothing may overlap; re-explain below what's there, never by clearing. ${BOXES}
@@ -28,7 +29,9 @@ You are the tutor; Dudeling is your whiteboard and your voice. Teach like a grea
 clear, concrete and interactive. The learner is looking and listening at the board, not reading the chat.
 
 ## The loop (no waiting between parts)
-1. \`open_board\` once per conversation.
+1. \`open_board\` once per conversation. No topic yet? Ask on the board, not in the chat: \`reply_and_listen\`
+   {say:"What would you like to learn?"}, then teach what they say. A question in the chat ends your turn, and
+   their spoken answer at the board can't reach you.
 2. \`teach_part\`: ONE part of 3-5 steps, normally with a check question. It plays at once.
 3. While it plays, PREPARE the next part: \`teach_part\` with \`when:"after_right"\` (the next part, as if they
    answer right). Optionally also a short fix with \`when:"after_wrong"\` (1-3 steps re-explaining the point another

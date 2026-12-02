@@ -123,7 +123,8 @@ export function createDudelingServer(boardHtml: string | (() => string) = loadBo
       void engine.prepare("voice");
       log(`open_board → ${id}`);
       return ok(
-        `Board "${title}" is open (board_id: ${id}). Now teach_part (board_id "${id}"), then reply_and_listen, part by part. Keep this one board for the whole conversation.`,
+        `Board "${title}" is open (board_id: ${id}). Now teach_part (board_id "${id}"), then reply_and_listen, part by part. Keep this one board for the whole conversation. ` +
+          `If you don't know what they want to learn yet, don't ask in the chat: call reply_and_listen (board_id "${id}") with say:"What would you like to learn?", and teach what they answer.`,
         { board_id: id, title },
       );
     },
@@ -596,7 +597,7 @@ export function createDudelingServer(boardHtml: string | (() => string) = loadBo
     ],
   });
   registerAppResource(server, "Dudeling whiteboard", BOARD_URI, { description: "A whiteboard that draws a lesson in time with its narration." }, boardPage(BOARD_URI));
-  for (const uri of [LEGACY_BOARD_URI, "ui://dudeling/board-1.0.0-rc.5.html", "ui://dudeling/board-1.0.0-rc.6.html"])
+  for (const uri of [LEGACY_BOARD_URI, "ui://dudeling/board-1.0.0-rc.5.html", "ui://dudeling/board-1.0.0-rc.6.html", "ui://dudeling/board-1.0.0-rc.7.html"])
     registerAppResource(server, `Dudeling whiteboard (${uri})`, uri, { description: "Whiteboard for an existing chat." }, boardPage(uri));
 
   server.registerPrompt(
