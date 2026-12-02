@@ -173,7 +173,19 @@ async function until(what: string, ok: () => Promise<boolean>, ms = 20_000) {
   for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) if (await ok()) return;
   assert.fail(`never happened: ${what}`);
 }
-const says = (v: View, words: string, ms?: number) => until(`caption "${words}"`, async () => (await caption(v)).includes(words), ms);
+async function says(v: View, words: string, ms?: number) {
+  try {
+    await until(`caption "${words}"`, async () => (await caption(v)).includes(words), ms);
+  } catch (e) {
+    // Say what the board showed instead, so a failure on CI can be read from its log.
+    const seen = await v.board.evaluate(() => ({
+      caption: document.querySelector(".dud__caption")?.textContent,
+      buttons: [...document.querySelectorAll("button")].map((b) => b.textContent?.trim()).filter(Boolean).join(" | "),
+      played: (window as any).__played?.length,
+    })).catch((err) => String(err));
+    throw new Error(`${(e as Error).message}; board showed ${JSON.stringify(seen)}`);
+  }
+}
 const pressPlay = (v: View) => v.board.locator(".dud__play").click();
 async function type(v: View, text: string) {
   await v.board.locator(".dud__text").fill(text);
@@ -190,13 +202,21 @@ for (const order of [["Play"], ["Talk", "Play"], ["Voice", "Play"], ["Talk", "Vo
     const v = await show(id);
     try {
       await v.board.locator(".dud__play").waitFor();
+      // Record every caption from now on: on a slow machine the clicks below can outlast the first line,
+      // so by the time they're done the board is rightly on a later one.
+      await v.board.evaluate(() => {
+        const w = window as any;
+        const el = document.querySelector(".dud__caption")!;
+        w.__captions = [el.textContent];
+        new MutationObserver(() => w.__captions.push(el.textContent)).observe(el, { subtree: true, childList: true, characterData: true });
+      });
       for (const b of order) {
         const button = b === "Play" ? v.board.locator(".dud__play") : b === "Talk" ? v.board.locator(".dud__talk") : v.board.getByRole("button", { name: /^(Voice|Muted)/ });
         // Play is gone once another click has released the lesson.
         if (b !== "Play" || (await button.count())) await button.click({ timeout: 5000 });
         await sleep(300);
       }
-      await says(v, spoken[0]);
+      await until(`caption "${spoken[0]}"`, async () => (await v.board.evaluate(() => (window as any).__captions as string[])).some((c) => c?.includes(spoken[0])));
       await until("sound", async () => (await played(v)).some((p) => p.running));
     } finally {
       await v.close();
