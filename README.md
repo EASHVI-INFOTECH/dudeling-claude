@@ -20,12 +20,28 @@ or interrupt.
 
 ## Install
 
-1. From [Releases](https://github.com/EASHVI-INFOTECH/dudeling-claude/releases), download
-   `dudeling-darwin-arm64.mcpb` for a Mac or `dudeling-win32-x64.mcpb` for Windows. Double-click it, or drag
-   it into Claude Desktop → Settings → Extensions.
+1. Download the latest
+   [**for a Mac**](https://github.com/EASHVI-INFOTECH/dudeling-claude/releases/latest/download/dudeling-darwin-arm64.mcpb)
+   or [**for Windows**](https://github.com/EASHVI-INFOTECH/dudeling-claude/releases/latest/download/dudeling-win32-x64.mcpb)
+   (or pick from [Releases](https://github.com/EASHVI-INFOTECH/dudeling-claude/releases)). Double-click it, or
+   drag it into Claude Desktop → Settings → Extensions.
 2. Ask for a lesson. When Claude asks to use Dudeling's tools, choose **Always allow**.
 
-Update by installing the newer file the same way. Uninstall in Settings → Extensions; lessons stay in
+Or, if you're happy with a terminal, one command downloads the latest file, checks it, and opens it in Claude
+Desktop for you to click **Install**:
+
+- Mac (Terminal):
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/EASHVI-INFOTECH/dudeling-claude/main/scripts/install.sh | sh
+  ```
+- Windows (PowerShell):
+  ```powershell
+  irm https://raw.githubusercontent.com/EASHVI-INFOTECH/dudeling-claude/main/scripts/install.ps1 | iex
+  ```
+
+Read [install.sh](scripts/install.sh) or [install.ps1](scripts/install.ps1) first if you like; each is short.
+
+Update by installing the newer file the same way, or by running the command again. Uninstall in Settings → Extensions; lessons stay in
 `~/Library/Application Support/Dudeling` (Mac) or `%LOCALAPPDATA%\Dudeling` (Windows) until you delete that folder.
 
 ## Try

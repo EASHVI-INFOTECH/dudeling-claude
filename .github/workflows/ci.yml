@@ -64,6 +64,14 @@ jobs:
       - name: Pack, and test the packed file
         run: npm run pack
 
+      # The one-line installer, run the way people run it (Windows PowerShell 5.1, piped to iex), against the
+      # latest release; it stops before opening the file.
+      - name: The install command
+        shell: powershell
+        env:
+          DUDELING_DOWNLOAD_ONLY: "1"
+        run: Get-Content -Raw scripts/install.ps1 | Invoke-Expression
+
       - uses: actions/upload-artifact@v4
         with:
           name: dudeling-${{ matrix.target }}
