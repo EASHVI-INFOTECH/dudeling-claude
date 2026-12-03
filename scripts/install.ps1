@@ -22,6 +22,16 @@
     Fail "needs a 64-bit Intel or AMD processor. ARM Windows PCs aren't supported yet."
   }
 
+  # Look for Claude Desktop before downloading ~300 MB. Only a warning: it can be installed in ways not checked here.
+  if ($env:DUDELING_DOWNLOAD_ONLY -ne "1") {
+    $claude = (Test-Path (Join-Path $env:LOCALAPPDATA "AnthropicClaude")) -or
+      (Test-Path "Registry::HKEY_CLASSES_ROOT\.mcpb") -or
+      [bool](Get-AppxPackage -Name "*Claude*" -ErrorAction SilentlyContinue)
+    if (-not $claude) {
+      Write-Host "Dudeling: Claude Desktop wasn't found. If the file doesn't open, install it from https://claude.ai/download and run this again." -ForegroundColor Yellow
+    }
+  }
+
   $dir = Join-Path ([IO.Path]::GetTempPath()) ("dudeling-" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
   New-Item -ItemType Directory -Path $dir | Out-Null # left in place: Claude Desktop reads the file after this ends
   $path = Join-Path $dir $file

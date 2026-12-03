@@ -17,6 +17,12 @@ main() {
   # hw.optional.arm64 is 1 on Apple silicon even when this shell runs under Rosetta.
   [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = "1" ] || fail "needs a Mac with Apple silicon (M1 or later)."
 
+  # Look for Claude Desktop before downloading ~300 MB that nothing could open.
+  if [ "${DUDELING_DOWNLOAD_ONLY:-}" != "1" ] && [ ! -d /Applications/Claude.app ] && [ ! -d "$HOME/Applications/Claude.app" ] &&
+    [ -z "$(mdfind "kMDItemCFBundleIdentifier == 'com.anthropic.claudefordesktop'" 2>/dev/null | head -n 1)" ]; then
+    fail "Claude Desktop isn't installed. Get it from https://claude.ai/download, open it once, then run this again."
+  fi
+
   dir="$(mktemp -d -t dudeling)" # left in place: Claude Desktop reads the file after this script ends
   printf 'Downloading Dudeling...\n'
   curl -fL --progress-bar -o "$dir/$file" "$base/$file" || fail "couldn't download $base/$file"
